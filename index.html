@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#071a14" />
   <title>PORTAL DIGITAL TATA USAHA — SMA NEGERI 2 KAMPAR</title>
-  <meta name="description" content="Pusat akses dan layanan administrasi digital Tata Usaha SMA Negeri 2 Kampar. Akses cepat Website Sekolah, Bank Template Surat Dinas, Kartu Tanda Pelajar, dan E-Piket." />
+  <meta name="description" content="Pusat akses dan layanan administrasi digital Tata Usaha SMA Negeri 2 Kampar. Akses cepat Website Sekolah, Bank Template Surat Dinas, Kartu Tanda Pelajar, E-Piket dan Kontrol Siswa, E-Arsip Foto Dokumentasi, serta Sistem Manajemen Inventaris dan Aset." />
 
   <!-- Open Graph untuk pratinjau rapi saat dibagikan di WhatsApp / Media Sosial -->
   <meta property="og:title" content="PORTAL DIGITAL TATA USAHA — SMA NEGERI 2 KAMPAR" />
@@ -36,7 +36,7 @@
       --bg-page: #f4f8f5;
       --bg-surface: #ffffff;
       --bg-surface-alt: #edf4ef;
-      --bg-topbar: rgba(244, 248, 245, 0.82);
+      --bg-topbar: rgba(244, 248, 245, 0.84);
 
       --text-primary: #0f241c;
       --text-secondary: #435a50;
@@ -60,7 +60,7 @@
       --bg-page: #071a14;
       --bg-surface: #0d261e;
       --bg-surface-alt: #123328;
-      --bg-topbar: rgba(7, 26, 20, 0.82);
+      --bg-topbar: rgba(7, 26, 20, 0.84);
 
       --text-primary: #f0fdf4;
       --text-secondary: #b7d3c6;
@@ -119,7 +119,7 @@
 
     .container {
       width: 100%;
-      max-width: 1080px;
+      max-width: 1120px;
       margin: 0 auto;
       padding: 0 20px;
     }
@@ -256,7 +256,6 @@
       border: 1px solid rgba(245, 197, 24, 0.28);
     }
 
-    /* Ornamen garis geometris halus di latar hero */
     .hero-pattern {
       position: absolute;
       inset: 0;
@@ -297,7 +296,6 @@
       margin: 0 auto;
     }
 
-    /* Wadah Logo Sekolah */
     .emblem-holder {
       width: 92px;
       height: 92px;
@@ -444,7 +442,6 @@
       }
     }
 
-    /* --- BAGIAN KIRI: JAM DIGITAL RINGKAS --- */
     .clock-panel {
       flex: 0.92;
       padding: 14px 16px;
@@ -581,7 +578,6 @@
       color: var(--text-muted);
     }
 
-    /* --- BAGIAN KANAN: KALENDER MINI DIGITAL INTERAKTIF --- */
     .calendar-panel {
       flex: 1.18;
       padding: 12px 16px 10px;
@@ -695,7 +691,7 @@
 
     @media (min-width: 640px) {
       .cal-day {
-        height: 23px;
+        height: 24px;
         font-size: 0.72rem;
       }
     }
@@ -767,7 +763,7 @@
     }
 
     /* =========================================
-       GRID 4 KARTU PORTAL (2x2)
+       GRID 6 KARTU PORTAL (1 / 2x3 / 3x2)
        ========================================= */
     .section-header {
       display: flex;
@@ -819,10 +815,15 @@
       margin-bottom: 28px;
     }
 
-    @media (min-width: 768px) {
+    @media (min-width: 640px) {
       .portal-grid {
         grid-template-columns: repeat(2, 1fr);
-        gap: 24px;
+      }
+    }
+
+    @media (min-width: 960px) {
+      .portal-grid {
+        grid-template-columns: repeat(3, 1fr);
       }
     }
 
@@ -831,7 +832,7 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding: 26px;
+      padding: 24px;
       border-radius: var(--radius-lg);
       background: var(--bg-surface);
       border: 1px solid var(--border-subtle);
@@ -842,14 +843,35 @@
       animation: card-enter 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
+    @media (min-width: 640px) {
+      .portal-card {
+        padding: 22px;
+      }
+    }
+
     .portal-card:nth-child(1) { animation-delay: 40ms; }
-    .portal-card:nth-child(2) { animation-delay: 110ms; }
-    .portal-card:nth-child(3) { animation-delay: 180ms; }
-    .portal-card:nth-child(4) { animation-delay: 250ms; }
+    .portal-card:nth-child(2) { animation-delay: 100ms; }
+    .portal-card:nth-child(3) { animation-delay: 160ms; }
+    .portal-card:nth-child(4) { animation-delay: 220ms; }
+    .portal-card:nth-child(5) { animation-delay: 280ms; }
+    .portal-card:nth-child(6) { animation-delay: 340ms; }
 
     @keyframes card-enter {
       from { opacity: 0; transform: translateY(16px); }
       to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Stretched link menutupi seluruh area kartu agar valid HTML5 */
+    .card-stretch-link {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      border-radius: var(--radius-lg);
+    }
+
+    .card-stretch-link:focus-visible {
+      outline: 2.5px solid var(--gold);
+      outline-offset: -3px;
     }
 
     .portal-card::before {
@@ -860,8 +882,9 @@
       right: 0;
       height: 4px;
       background: var(--card-accent, var(--emerald-main));
-      opacity: 0.9;
-      transition: height var(--transition);
+      opacity: 0.92;
+      z-index: 2;
+      pointer-events: none;
     }
 
     .portal-card:hover {
@@ -874,24 +897,23 @@
       transform: translateY(-2px);
     }
 
-    /* Nomor besar watermark di sudut kanan atas */
     .card-bg-number {
       position: absolute;
       top: 12px;
-      right: 20px;
-      font-size: 4.25rem;
+      right: 16px;
+      font-size: 3.6rem;
       font-weight: 800;
       line-height: 1;
       letter-spacing: -0.04em;
       color: var(--text-primary);
-      opacity: 0.04;
+      opacity: 0.045;
       pointer-events: none;
       user-select: none;
       transition: opacity var(--transition), transform var(--transition);
     }
 
     .portal-card:hover .card-bg-number {
-      opacity: 0.08;
+      opacity: 0.085;
       transform: scale(1.06);
     }
 
@@ -899,16 +921,17 @@
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
-      gap: 14px;
-      margin-bottom: 18px;
+      gap: 12px;
+      margin-bottom: 16px;
       position: relative;
       z-index: 2;
+      pointer-events: none;
     }
 
     .card-icon-box {
-      width: 56px;
-      height: 56px;
-      border-radius: 16px;
+      width: 52px;
+      height: 52px;
+      border-radius: 15px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -924,8 +947,8 @@
     }
 
     .card-icon-box svg {
-      width: 28px;
-      height: 28px;
+      width: 26px;
+      height: 26px;
     }
 
     .card-top-right {
@@ -935,6 +958,9 @@
     }
 
     .copy-link-btn {
+      position: relative;
+      z-index: 3;
+      pointer-events: auto;
       width: 34px;
       height: 34px;
       border-radius: 10px;
@@ -985,11 +1011,12 @@
       position: relative;
       z-index: 2;
       flex: 1;
+      pointer-events: none;
     }
 
     .card-category {
       display: inline-block;
-      font-size: 0.7rem;
+      font-size: 0.69rem;
       font-weight: 800;
       letter-spacing: 0.08em;
       text-transform: uppercase;
@@ -998,11 +1025,11 @@
     }
 
     html.dark .card-category {
-      color: #86efac;
+      color: var(--card-label-dark, #86efac);
     }
 
     .card-title {
-      font-size: 1.15rem;
+      font-size: 1.06rem;
       font-weight: 800;
       line-height: 1.3;
       color: var(--text-primary);
@@ -1011,7 +1038,7 @@
     }
 
     .card-desc {
-      font-size: 0.9rem;
+      font-size: 0.86rem;
       line-height: 1.55;
       color: var(--text-secondary);
     }
@@ -1022,18 +1049,22 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-top: 22px;
-      padding-top: 16px;
+      gap: 10px;
+      margin-top: 20px;
+      padding-top: 14px;
       border-top: 1px dashed var(--border-subtle);
+      pointer-events: none;
     }
 
     .card-cta {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      font-size: 0.88rem;
+      gap: 7px;
+      font-size: 0.85rem;
       font-weight: 700;
       color: var(--emerald-main);
+      white-space: nowrap;
+      flex-shrink: 0;
       transition: color var(--transition);
     }
 
@@ -1042,8 +1073,8 @@
     }
 
     .card-cta svg {
-      width: 18px;
-      height: 18px;
+      width: 17px;
+      height: 17px;
       transition: transform var(--transition);
     }
 
@@ -1055,12 +1086,17 @@
       font-size: 0.72rem;
       font-weight: 600;
       color: var(--text-muted);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      max-width: 140px;
     }
 
-    /* Variasi Aksen Harmonis untuk Keempat Kartu */
+    /* Variasi Aksen Harmonis untuk Keenam Kartu */
     .card-1 {
       --card-accent: #047857;
       --card-label: #047857;
+      --card-label-dark: #6ee7b7;
       --card-gradient: linear-gradient(135deg, #064e3b 0%, #059669 100%);
       --card-shadow: rgba(4, 120, 87, 0.42);
     }
@@ -1068,6 +1104,7 @@
     .card-2 {
       --card-accent: #0f766e;
       --card-label: #0f766e;
+      --card-label-dark: #5eead4;
       --card-gradient: linear-gradient(135deg, #115e59 0%, #0d9488 100%);
       --card-shadow: rgba(15, 118, 110, 0.42);
     }
@@ -1075,6 +1112,7 @@
     .card-3 {
       --card-accent: linear-gradient(90deg, #0b8f3a, #d9a406);
       --card-label: #0b7a32;
+      --card-label-dark: #a3e635;
       --card-gradient: linear-gradient(135deg, #0b8f3a 0%, #ca8a04 100%);
       --card-shadow: rgba(11, 143, 58, 0.4);
     }
@@ -1082,8 +1120,25 @@
     .card-4 {
       --card-accent: #b45309;
       --card-label: #b45309;
+      --card-label-dark: #fdba74;
       --card-gradient: linear-gradient(135deg, #065f46 0%, #b45309 100%);
       --card-shadow: rgba(180, 83, 9, 0.38);
+    }
+
+    .card-5 {
+      --card-accent: #0369a1;
+      --card-label: #0369a1;
+      --card-label-dark: #7dd3fc;
+      --card-gradient: linear-gradient(135deg, #0e7490 0%, #0284c7 100%);
+      --card-shadow: rgba(2, 132, 199, 0.4);
+    }
+
+    .card-6 {
+      --card-accent: #92400e;
+      --card-label: #92400e;
+      --card-label-dark: #fcd34d;
+      --card-gradient: linear-gradient(135deg, #92400e 0%, #d97706 100%);
+      --card-shadow: rgba(217, 119, 6, 0.38);
     }
 
     /* =========================================
@@ -1546,24 +1601,28 @@
       </div>
     </section>
 
-    <!-- DAFTAR 4 SHORTCUT RESMI -->
+    <!-- DAFTAR 6 SHORTCUT RESMI (STRUKTUR HTML5 VALID: <article> + stretched <a>) -->
     <section aria-labelledby="shortcutsHeading">
       <div class="section-header">
         <h2 id="shortcutsHeading" class="section-title">Layanan &amp; Aplikasi Resmi</h2>
-        <span class="section-hint">Tekan tombol <strong>1–4</strong> pada keyboard untuk akses cepat</span>
+        <span class="section-hint">Tekan tombol <strong>1–6</strong> pada keyboard untuk akses cepat</span>
       </div>
 
       <div class="portal-grid">
         <!-- 1. WEBSITE SMA NEGERI 2 KAMPAR -->
-        <a
-          href="https://muhammadtasbih14-stack.github.io/web.sman2kampar/"
-          target="_blank"
-          rel="noopener noreferrer"
+        <article
           class="portal-card card-1"
           data-index="1"
           data-title="WEBSITE SMA NEGERI 2 KAMPAR"
           data-url="https://muhammadtasbih14-stack.github.io/web.sman2kampar/"
         >
+          <a
+            class="card-stretch-link"
+            href="https://muhammadtasbih14-stack.github.io/web.sman2kampar/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Buka Website SMA Negeri 2 Kampar"
+          ></a>
           <span class="card-bg-number" aria-hidden="true">01</span>
           <div class="card-top">
             <div class="card-icon-box" aria-hidden="true">
@@ -1575,8 +1634,14 @@
             </div>
             <div class="card-top-right">
               <span class="keycap" title="Pintasan keyboard: 1">1</span>
-              <button type="button" class="copy-link-btn" data-copy="https://muhammadtasbih14-stack.github.io/web.sman2kampar/" aria-label="Salin link Website SMA Negeri 2 Kampar" title="Salin Tautan">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <button
+                type="button"
+                class="copy-link-btn"
+                data-copy="https://muhammadtasbih14-stack.github.io/web.sman2kampar/"
+                aria-label="Salin link Website SMA Negeri 2 Kampar"
+                title="Salin Tautan"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <rect x="9" y="9" width="13" height="13" rx="2"/>
                   <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
                 </svg>
@@ -1600,18 +1665,22 @@
             </span>
             <span class="card-domain">web.sman2kampar</span>
           </div>
-        </a>
+        </article>
 
         <!-- 2. BANK TEMPLATE SURAT DINAS -->
-        <a
-          href="https://muhammadtasbih14-stack.github.io/BANK-TEMPLATE-SURAT-DINAS-SMAN-2-KAMPAR/"
-          target="_blank"
-          rel="noopener noreferrer"
+        <article
           class="portal-card card-2"
           data-index="2"
           data-title="BANK TEMPLATE SURAT DINAS"
           data-url="https://muhammadtasbih14-stack.github.io/BANK-TEMPLATE-SURAT-DINAS-SMAN-2-KAMPAR/"
         >
+          <a
+            class="card-stretch-link"
+            href="https://muhammadtasbih14-stack.github.io/BANK-TEMPLATE-SURAT-DINAS-SMAN-2-KAMPAR/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Buka Bank Template Surat Dinas"
+          ></a>
           <span class="card-bg-number" aria-hidden="true">02</span>
           <div class="card-top">
             <div class="card-icon-box" aria-hidden="true">
@@ -1624,8 +1693,14 @@
             </div>
             <div class="card-top-right">
               <span class="keycap" title="Pintasan keyboard: 2">2</span>
-              <button type="button" class="copy-link-btn" data-copy="https://muhammadtasbih14-stack.github.io/BANK-TEMPLATE-SURAT-DINAS-SMAN-2-KAMPAR/" aria-label="Salin link Bank Template Surat Dinas" title="Salin Tautan">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <button
+                type="button"
+                class="copy-link-btn"
+                data-copy="https://muhammadtasbih14-stack.github.io/BANK-TEMPLATE-SURAT-DINAS-SMAN-2-KAMPAR/"
+                aria-label="Salin link Bank Template Surat Dinas"
+                title="Salin Tautan"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <rect x="9" y="9" width="13" height="13" rx="2"/>
                   <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
                 </svg>
@@ -1649,18 +1724,22 @@
             </span>
             <span class="card-domain">surat-dinas</span>
           </div>
-        </a>
+        </article>
 
         <!-- 3. KARTU TANDA PELAJAR -->
-        <a
-          href="https://muhammadtasbih14-stack.github.io/KARTU-PELAJAR-Online/"
-          target="_blank"
-          rel="noopener noreferrer"
+        <article
           class="portal-card card-3"
           data-index="3"
           data-title="KARTU TANDA PELAJAR"
           data-url="https://muhammadtasbih14-stack.github.io/KARTU-PELAJAR-Online/"
         >
+          <a
+            class="card-stretch-link"
+            href="https://muhammadtasbih14-stack.github.io/KARTU-PELAJAR-Online/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Buka Kartu Tanda Pelajar"
+          ></a>
           <span class="card-bg-number" aria-hidden="true">03</span>
           <div class="card-top">
             <div class="card-icon-box" aria-hidden="true">
@@ -1674,8 +1753,14 @@
             </div>
             <div class="card-top-right">
               <span class="keycap" title="Pintasan keyboard: 3">3</span>
-              <button type="button" class="copy-link-btn" data-copy="https://muhammadtasbih14-stack.github.io/KARTU-PELAJAR-Online/" aria-label="Salin link Kartu Tanda Pelajar" title="Salin Tautan">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <button
+                type="button"
+                class="copy-link-btn"
+                data-copy="https://muhammadtasbih14-stack.github.io/KARTU-PELAJAR-Online/"
+                aria-label="Salin link Kartu Tanda Pelajar"
+                title="Salin Tautan"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <rect x="9" y="9" width="13" height="13" rx="2"/>
                   <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
                 </svg>
@@ -1699,18 +1784,22 @@
             </span>
             <span class="card-domain">kartu-pelajar</span>
           </div>
-        </a>
+        </article>
 
         <!-- 4. E-PIKET DAN KONTROL SISWA -->
-        <a
-          href="https://muhammadtasbih14-stack.github.io/E-PIKET/"
-          target="_blank"
-          rel="noopener noreferrer"
+        <article
           class="portal-card card-4"
           data-index="4"
           data-title="E-PIKET DAN KONTROL SISWA"
           data-url="https://muhammadtasbih14-stack.github.io/E-PIKET/"
         >
+          <a
+            class="card-stretch-link"
+            href="https://muhammadtasbih14-stack.github.io/E-PIKET/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Buka E-Piket dan Kontrol Siswa"
+          ></a>
           <span class="card-bg-number" aria-hidden="true">04</span>
           <div class="card-top">
             <div class="card-icon-box" aria-hidden="true">
@@ -1722,8 +1811,14 @@
             </div>
             <div class="card-top-right">
               <span class="keycap" title="Pintasan keyboard: 4">4</span>
-              <button type="button" class="copy-link-btn" data-copy="https://muhammadtasbih14-stack.github.io/E-PIKET/" aria-label="Salin link E-Piket dan Kontrol Siswa" title="Salin Tautan">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <button
+                type="button"
+                class="copy-link-btn"
+                data-copy="https://muhammadtasbih14-stack.github.io/E-PIKET/"
+                aria-label="Salin link E-Piket dan Kontrol Siswa"
+                title="Salin Tautan"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <rect x="9" y="9" width="13" height="13" rx="2"/>
                   <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
                 </svg>
@@ -1747,7 +1842,123 @@
             </span>
             <span class="card-domain">e-piket</span>
           </div>
-        </a>
+        </article>
+
+        <!-- 5. E-ARSIP FOTO DOKUMENTASI -->
+        <article
+          class="portal-card card-5"
+          data-index="5"
+          data-title="E-ARSIP FOTO DOKUMENTASI"
+          data-url="https://muhammadtasbih14-stack.github.io/E-Arsip-Galeri-Dokumentasi---SMAN-2-KAMPAR/"
+        >
+          <a
+            class="card-stretch-link"
+            href="https://muhammadtasbih14-stack.github.io/E-Arsip-Galeri-Dokumentasi---SMAN-2-KAMPAR/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Buka E-Arsip Foto Dokumentasi"
+          ></a>
+          <span class="card-bg-number" aria-hidden="true">05</span>
+          <div class="card-top">
+            <div class="card-icon-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="18" height="18" rx="2.5"/>
+                <circle cx="8.5" cy="8.5" r="1.6"/>
+                <path d="m21 15-5-5L5 21"/>
+              </svg>
+            </div>
+            <div class="card-top-right">
+              <span class="keycap" title="Pintasan keyboard: 5">5</span>
+              <button
+                type="button"
+                class="copy-link-btn"
+                data-copy="https://muhammadtasbih14-stack.github.io/E-Arsip-Galeri-Dokumentasi---SMAN-2-KAMPAR/"
+                aria-label="Salin link E-Arsip Foto Dokumentasi"
+                title="Salin Tautan"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2"/>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="card-body">
+            <span class="card-category">DOKUMENTASI &amp; MEDIA</span>
+            <h3 class="card-title">E-ARSIP FOTO DOKUMENTASI</h3>
+            <p class="card-desc">Arsip foto kegiatan sekolah terpusat, tampilan slideshow galeri, dan akses privat khusus staf Tata Usaha.</p>
+          </div>
+
+          <div class="card-footer">
+            <span class="card-cta">
+              Buka Aplikasi
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14"/>
+                <path d="m12 5 7 7-7 7"/>
+              </svg>
+            </span>
+            <span class="card-domain">e-arsip-foto</span>
+          </div>
+        </article>
+
+        <!-- 6. SISTEM MANAJEMEN INVENTARIS DAN ASET -->
+        <article
+          class="portal-card card-6"
+          data-index="6"
+          data-title="SISTEM MANAJEMEN INVENTARIS DAN ASET"
+          data-url="https://muhammadtasbih14-stack.github.io/SIM-INVENTARIS-DAN-ASET-SMAN-2-KAMPAR/"
+        >
+          <a
+            class="card-stretch-link"
+            href="https://muhammadtasbih14-stack.github.io/SIM-INVENTARIS-DAN-ASET-SMAN-2-KAMPAR/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Buka Sistem Manajemen Inventaris dan Aset"
+          ></a>
+          <span class="card-bg-number" aria-hidden="true">06</span>
+          <div class="card-top">
+            <div class="card-icon-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/>
+                <path d="m3.3 7 8.7 5 8.7-5"/>
+                <path d="M12 22V12"/>
+              </svg>
+            </div>
+            <div class="card-top-right">
+              <span class="keycap" title="Pintasan keyboard: 6">6</span>
+              <button
+                type="button"
+                class="copy-link-btn"
+                data-copy="https://muhammadtasbih14-stack.github.io/SIM-INVENTARIS-DAN-ASET-SMAN-2-KAMPAR/"
+                aria-label="Salin link Sistem Manajemen Inventaris dan Aset"
+                title="Salin Tautan"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2"/>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="card-body">
+            <span class="card-category">SARANA &amp; PRASARANA</span>
+            <h3 class="card-title">SISTEM MANAJEMEN INVENTARIS DAN ASET</h3>
+            <p class="card-desc">Pencatatan KIB/KIR aset sekolah, cetak label QR barang, berita acara rusak berat, dan sinkronisasi data.</p>
+          </div>
+
+          <div class="card-footer">
+            <span class="card-cta">
+              Buka Aplikasi
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14"/>
+                <path d="m12 5 7 7-7 7"/>
+              </svg>
+            </span>
+            <span class="card-domain">sim-inventaris</span>
+          </div>
+        </article>
       </div>
     </section>
 
@@ -1778,7 +1989,7 @@
   <footer>
     <div class="container footer-inner">
       <span class="footer-copy">© 2026 Tata Usaha SMA Negeri 2 Kampar</span>
-      <span>Tekan tombol 1–4 pada keyboard untuk akses cepat</span>
+      <span>Tekan tombol 1–6 pada keyboard untuk akses cepat</span>
     </div>
   </footer>
 
@@ -1791,7 +2002,7 @@
           <p class="modal-subtitle">Pindai dengan kamera HP untuk membuka portal ini dengan cepat.</p>
         </div>
         <button type="button" class="modal-close" data-close-modal="qrModal" aria-label="Tutup">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <line x1="18" y1="6" x2="6" y2="18"/>
             <line x1="6" y1="6" x2="18" y2="18"/>
           </svg>
@@ -1807,7 +2018,7 @@
       </div>
 
       <button type="button" class="btn-primary" id="copyPortalUrlBtn">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <rect x="9" y="9" width="13" height="13" rx="2"/>
           <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
         </svg>
@@ -1825,7 +2036,7 @@
           <p class="modal-subtitle">Simpan portal di layar utama agar terbuka layaknya aplikasi.</p>
         </div>
         <button type="button" class="modal-close" data-close-modal="guideModal" aria-label="Tutup">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <line x1="18" y1="6" x2="6" y2="18"/>
             <line x1="6" y1="6" x2="18" y2="18"/>
           </svg>
@@ -1835,7 +2046,7 @@
       <div class="guide-list">
         <div class="guide-item">
           <h4>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <rect x="2" y="3" width="20" height="14" rx="2"/>
               <line x1="8" y1="21" x2="16" y2="21"/>
               <line x1="12" y1="17" x2="12" y2="21"/>
@@ -1847,7 +2058,7 @@
 
         <div class="guide-item">
           <h4>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <rect x="5" y="2" width="14" height="20" rx="2"/>
               <line x1="12" y1="18" x2="12.01" y2="18"/>
             </svg>
@@ -1858,12 +2069,12 @@
 
         <div class="guide-item">
           <h4>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M18 3a3 3 0 0 0-3 3v12a3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3H6a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3V6a3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3h12a3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/>
             </svg>
             Pintasan Keyboard Desktop
           </h4>
-          <p>Saat halaman ini terbuka, cukup tekan tombol angka <strong>1</strong>, <strong>2</strong>, <strong>3</strong>, atau <strong>4</strong> di keyboard untuk langsung membuka aplikasi yang sesuai.</p>
+          <p>Saat halaman ini terbuka, cukup tekan tombol angka <strong>1 sampai 6</strong> di keyboard untuk langsung membuka aplikasi yang sesuai.</p>
         </div>
       </div>
     </div>
@@ -1877,13 +2088,13 @@
     <span id="toastMessage">Tautan berhasil disalin!</span>
   </div>
 
-  <!-- Library QR Code ringan (opsional, dengan fallback bersih jika offline) -->
-  <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js" defer></script>
+  <!-- Library QR Code ringan (opsional, dengan retry & fallback bersih jika offline) -->
+  <script id="qrcodeLibScript" src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js" defer></script>
 
   <script>
     // Fallback logo SVG emblem SMAN 2 Kampar HANYA jika file logo.png tidak ditemukan
     function handleLogoFallback(imgElement) {
-      const holder = imgElement.parentElement;
+      const holder = imgElement && imgElement.parentElement;
       if (!holder) return;
       holder.innerHTML = `
         <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Lambang SMA Negeri 2 Kampar">
@@ -1962,7 +2173,7 @@
         document.body.removeChild(textarea);
       }
 
-      // 3. Tema Gelap / Terang (default: DARK pada kunci v2)
+      // 3. Tema Gelap / Terang (default: DARK pada kunci tu_sman2k_theme_v2)
       function applyTheme(theme) {
         const isDark = theme === 'dark';
         root.classList.toggle('dark', isDark);
@@ -2007,14 +2218,15 @@
 
         const map = {};
         parts.forEach((p) => { map[p.type] = p.value; });
+        const normalizedHour = map.hour === '24' ? '00' : map.hour;
         return {
           year: parseInt(map.year, 10),
           month: parseInt(map.month, 10) - 1, // 0-11
           day: parseInt(map.day, 10),
-          hour: map.hour === '24' ? '00' : map.hour,
+          hour: normalizedHour,
           minute: map.minute,
           second: map.second,
-          hourNum: map.hour === '24' ? 0 : parseInt(map.hour, 10),
+          hourNum: parseInt(normalizedHour, 10),
           secNum: parseInt(map.second, 10)
         };
       }
@@ -2050,8 +2262,7 @@
         calGridEl.innerHTML = '';
 
         const firstDayOfMonth = new Date(Date.UTC(viewYear, viewMonth, 1));
-        // Konversi agar Senin = 0, Selasa = 1, ..., Minggu = 6
-        const startWeekday = (firstDayOfMonth.getUTCDay() + 6) % 7;
+        const startWeekday = (firstDayOfMonth.getUTCDay() + 6) % 7; // Senin = 0 ... Minggu = 6
         const daysInMonth = new Date(Date.UTC(viewYear, viewMonth + 1, 0)).getUTCDate();
         const daysInPrevMonth = new Date(Date.UTC(viewYear, viewMonth, 0)).getUTCDate();
         const todayKeyStr = dateKey(todayJakarta.year, todayJakarta.month, todayJakarta.day);
@@ -2116,7 +2327,6 @@
           calGridEl.appendChild(btn);
         }
 
-        // Perbarui baris status kalender (ringkas tanpa duplikasi tanggal penuh)
         const [selY, selM, selD] = selectedKey.split('-').map((n) => parseInt(n, 10));
         if (selectedKey === todayKeyStr) {
           calStatusEl.innerHTML = 'Hari ini aktif';
@@ -2196,7 +2406,7 @@
       updateClockAndGreeting();
       setInterval(updateClockAndGreeting, 1000);
 
-      // 5. Tombol Salin Link pada Setiap Kartu
+      // 5. Tombol Salin Link pada Setiap Kartu (tidak memicu pembukaan tab baru)
       document.querySelectorAll('.copy-link-btn').forEach((btn) => {
         btn.addEventListener('click', (event) => {
           event.preventDefault();
@@ -2240,10 +2450,12 @@
         openModal('guideModal');
       });
 
-      // 8. Modal QR Code Portal
+      // 8. Modal QR Code Portal (dengan retry otomatis jika script CDN selesai load belakangan)
+      const qrModal = document.getElementById('qrModal');
       const qrContainer = document.getElementById('qrContainer');
       const qrUrlInput = document.getElementById('qrUrlInput');
       const copyPortalUrlBtn = document.getElementById('copyPortalUrlBtn');
+      const qrcodeLibScript = document.getElementById('qrcodeLibScript');
 
       function getCurrentPortalUrl() {
         const href = window.location.href;
@@ -2272,13 +2484,21 @@
           } catch (e) {}
         }
 
-        // Fallback bersih bila CDN QRCode tidak dapat dimuat
+        // Fallback bersih bila CDN QRCode belum selesai dimuat atau offline
         qrContainer.innerHTML = `
           <div class="qr-fallback-text">
             <strong>QR Code siap saat online</strong><br/>
             Silakan salin tautan di bawah untuk membuka portal di perangkat lain.
           </div>
         `;
+      }
+
+      if (qrcodeLibScript) {
+        qrcodeLibScript.addEventListener('load', () => {
+          if (qrModal && qrModal.classList.contains('open')) {
+            renderQrCode();
+          }
+        });
       }
 
       document.getElementById('openQrBtn').addEventListener('click', () => {
@@ -2290,7 +2510,7 @@
         copyText(qrUrlInput.value || getCurrentPortalUrl(), 'Tautan portal berhasil disalin!');
       });
 
-      // 9. Shortcut Keyboard 1-4 dan Escape
+      // 9. Shortcut Keyboard 1-6 dan Escape
       document.addEventListener('keydown', (event) => {
         if (event.key === 'Escape') {
           document.querySelectorAll('.modal-backdrop.open').forEach((m) => m.classList.remove('open'));
@@ -2303,7 +2523,7 @@
         }
         if (isAnyModalOpen()) return;
 
-        if (['1', '2', '3', '4'].includes(event.key)) {
+        if (['1', '2', '3', '4', '5', '6'].includes(event.key)) {
           const card = document.querySelector(`.portal-card[data-index="${event.key}"]`);
           if (card) {
             const url = card.getAttribute('data-url');
